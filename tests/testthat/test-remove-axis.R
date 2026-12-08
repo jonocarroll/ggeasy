@@ -330,3 +330,134 @@ test_that("teach message names the function called", {
     "easy_remove_y_axis_line_ticks call can be substituted with:"
   )
 })
+
+context("transparent axes parts")
+
+expect_eqNe <- function(...) expect_equal(..., check.environment = FALSE)
+
+p <- ggplot2::ggplot(mtcars, ggplot2::aes(mpg, hp)) + geom_point()
+
+test_that("easy_transparent_axes_ticks", {
+  hard_res_both <- p +
+    ggplot2::theme(
+      axis.ticks = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_both <- p + easy_transparent_axes_ticks()
+  easy_res_both_arg <- p + easy_transparent_axes_ticks("both")
+  expect_eqNe(hard_res_both, easy_res_both)
+  expect_eqNe(hard_res_both, easy_res_both_arg)
+  
+  hard_res_x <- p +
+    ggplot2::theme(
+      axis.ticks.x = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_x <- p + easy_transparent_axes_ticks("x")
+  easy_res_x_call <- p + easy_transparent_x_axis_ticks()
+  expect_eqNe(hard_res_x, easy_res_x)
+  expect_eqNe(hard_res_x, easy_res_x_call)
+  
+  hard_res_y <- p +
+    ggplot2::theme(
+      axis.ticks.y = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_y <- p + easy_transparent_axes_ticks("y")
+  easy_res_y_call <- p + easy_transparent_y_axis_ticks()
+  expect_eqNe(hard_res_y, easy_res_y)
+  expect_eqNe(hard_res_y, easy_res_y_call)
+})
+
+test_that("easy_transparent_axes_line_ticks", {
+  hard_res_both <- p +
+    ggplot2::theme(
+      axis.line = ggplot2::element_line(colour = "transparent"),
+      axis.ticks = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_both <- p + easy_transparent_axes_line_ticks()
+  easy_res_both_arg <- p + easy_transparent_axes_line_ticks("both")
+  expect_eqNe(hard_res_both, easy_res_both)
+  expect_eqNe(hard_res_both, easy_res_both_arg)
+  
+  hard_res_x <- p +
+    ggplot2::theme(
+      axis.line.x = ggplot2::element_line(colour = "transparent"),
+      axis.ticks.x = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_x <- p + easy_transparent_axes_line_ticks("x")
+  easy_res_x_call <- p + easy_transparent_x_axis_line_ticks()
+  expect_eqNe(hard_res_x, easy_res_x)
+  expect_eqNe(hard_res_x, easy_res_x_call)
+  
+  hard_res_y <- p +
+    ggplot2::theme(
+      axis.line.y = ggplot2::element_line(colour = "transparent"),
+      axis.ticks.y = ggplot2::element_line(colour = "transparent")
+    )
+  easy_res_y <- p + easy_transparent_axes_line_ticks("y")
+  easy_res_y_call <- p + easy_transparent_y_axis_line_ticks()
+  expect_eqNe(hard_res_y, easy_res_y)
+  expect_eqNe(hard_res_y, easy_res_y_call)
+})
+
+test_that("invalid which argument errors", {
+  expect_error(easy_transparent_axes_ticks("z"))
+  expect_error(easy_transparent_axes_line_ticks("z"))
+})
+
+test_that("teach argument produces working code", {
+  easy_res_test_teach <- easy_transparent_axes_ticks()
+  teach_message <- capture_messages({
+    p + easy_transparent_axes_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+  
+  easy_res_test_teach <- easy_transparent_axes_ticks("x")
+  teach_message <- capture_messages({
+    p + easy_transparent_x_axis_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+  
+  easy_res_test_teach <- easy_transparent_axes_ticks("y")
+  teach_message <- capture_messages({
+    p + easy_transparent_y_axis_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+  
+  easy_res_test_teach <- easy_transparent_axes_line_ticks()
+  teach_message <- capture_messages({
+    p + easy_transparent_axes_line_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+  
+  easy_res_test_teach <- easy_transparent_axes_line_ticks("x")
+  teach_message <- capture_messages({
+    p + easy_transparent_x_axis_line_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+  
+  easy_res_test_teach <- easy_transparent_axes_line_ticks("y")
+  teach_message <- capture_messages({
+    p + easy_transparent_y_axis_line_ticks(teach = TRUE)
+  })[2]
+  teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
+  expect_eqNe(easy_res_test_teach, teach_res)
+})
+
+test_that("teach message names the function called", {
+  expect_match(
+    capture_messages(easy_transparent_axes_ticks(teach = TRUE))[1],
+    "easy_transparent_axes_ticks call can be substituted with:"
+  )
+  expect_match(
+    capture_messages(easy_transparent_x_axis_ticks(teach = TRUE))[1],
+    "easy_transparent_x_axis_ticks call can be substituted with:"
+  )
+  expect_match(
+    capture_messages(easy_transparent_y_axis_line_ticks(teach = TRUE))[1],
+    "easy_transparent_y_axis_line_ticks call can be substituted with:"
+  )
+})

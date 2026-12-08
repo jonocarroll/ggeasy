@@ -357,3 +357,161 @@ easy_remove_x_axis_line_ticks <- function(teach = FALSE) {
 easy_remove_y_axis_line_ticks <- function(teach = FALSE) {
   easy_remove_axes_line_ticks("y", teach = teach)
 }
+
+# Helpers to make axis components transparent in ggplot2 ------------------
+#
+# Unlike element_blank(), a transparent element is still drawn (so the space
+# it takes up in the layout is kept), it just can't be seen.
+
+#' Internal: build a theme that makes axis components transparent
+#'
+#' @param what axis components to make transparent (`"line"` and/or `"ticks"`)
+#' @param which `"both"`, `"x"` or `"y"`
+#' @param fun_name name of the user-facing function, for the teach message
+#' @param teach print equivalent ggplot2 expression?
+#'
+#' @return a \code{\link[ggplot2]{theme}} object
+#' @keywords internal
+#' @noRd
+transparent_axis_components <- function(what, which, fun_name, teach = FALSE) {
+  axis_suffix <- if (which == "both") "" else paste0(".", which)
+  
+  transparents <- lapply(
+    what,
+    function(x) ggplot2::element_line(colour = "transparent")
+  )
+  names(transparents) <- paste0("axis.", what, axis_suffix)
+  
+  if (teach) {
+    transparent_strings <- lapply(
+      what,
+      function(x) " = element_line(colour = \"transparent\")"
+    )
+    args <- paste0(names(transparents), transparent_strings, collapse = ", ")
+    message(paste0(fun_name, " call can be substituted with:"))
+    message(strwrap(
+      paste0("theme(", args, ")"),
+      width = 80,
+      exdent = 2,
+      prefix = "\n",
+      initial = ""
+    ))
+  }
+  
+  do.call(ggplot2::theme, transparents)
+}
+
+# Internal: name of the function the user called
+transparent_fun_name <- function(base, which) {
+  if (which == "both") {
+    paste0("easy_transparent_axes_", base)
+  } else {
+    paste0("easy_transparent_", which, "_axis_", base)
+  }
+}
+
+# Axis ticks --------------------------------------------------------------
+
+#' Easily make axis ticks transparent
+#'
+#' easy_transparent_axes_ticks makes the ticks of both axes transparent by
+#' default, or of only the x or y axis if "x" or "y" is given to the 'which'
+#' argument. easy_transparent_x_axis_ticks and easy_transparent_y_axis_ticks
+#' make just the x or y axis ticks transparent, respectively.
+#'
+#' Unlike \code{easy_remove_axes_ticks()}, the ticks are still drawn, just not
+#' visible, so the space they take up is kept.
+#'
+#' @md
+#' @param which which axis or axes to make the ticks transparent on,
+#' by default "both"
+#' @param teach print longer equivalent \code{\link[ggplot2]{ggplot2}}
+#' expression?
+#'
+#' @return  a \code{\link[ggplot2]{theme}} object  which can be used in
+#' \code{\link[ggplot2]{ggplot2}} calls
+#' @export
+#'
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p + easy_transparent_axes_ticks()
+#' p + easy_transparent_x_axis_ticks()
+#' p + easy_transparent_axes_ticks("y")
+#' p + easy_transparent_y_axis_ticks(teach = TRUE)
+easy_transparent_axes_ticks <- function(
+    which = c("both", "x", "y"),
+    teach = FALSE
+) {
+  which <- match.arg(which)
+  transparent_axis_components(
+    "ticks", which, transparent_fun_name("ticks", which), teach
+  )
+}
+
+#' @export
+#' @rdname easy_transparent_axes_ticks
+easy_transparent_x_axis_ticks <- function(teach = FALSE) {
+  easy_transparent_axes_ticks("x", teach = teach)
+}
+
+#' @export
+#' @rdname easy_transparent_axes_ticks
+easy_transparent_y_axis_ticks <- function(teach = FALSE) {
+  easy_transparent_axes_ticks("y", teach = teach)
+}
+
+# Axis line and ticks -----------------------------------------------------
+
+#' Easily make axis lines and ticks transparent
+#'
+#' easy_transparent_axes_line_ticks makes the axis line and the axis ticks
+#' transparent. By default it does so for both axes, but it can do so for only
+#' the x or y axis if "x" or "y" is given to the 'which' argument.
+#' easy_transparent_x_axis_line_ticks and easy_transparent_y_axis_line_ticks
+#' make the line and ticks of just the x or y axis transparent, respectively.
+#'
+#' Unlike \code{easy_remove_axes_line_ticks()}, the line and ticks are still
+#' drawn, just not visible, so the space they take up is kept.
+#'
+#' @md
+#' @param which which axis or axes to make the line and ticks transparent on,
+#' by default "both"
+#' @param teach print longer equivalent \code{\link[ggplot2]{ggplot2}}
+#' expression?
+#'
+#' @return  a \code{\link[ggplot2]{theme}} object  which can be used in
+#' \code{\link[ggplot2]{ggplot2}} calls
+#' @export
+#'
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p + easy_transparent_axes_line_ticks()
+#' p + easy_transparent_x_axis_line_ticks()
+#' p + easy_transparent_axes_line_ticks("y")
+#' p + easy_transparent_y_axis_line_ticks(teach = TRUE)
+easy_transparent_axes_line_ticks <- function(
+    which = c("both", "x", "y"),
+    teach = FALSE
+) {
+  which <- match.arg(which)
+  transparent_axis_components(
+    c("line", "ticks"),
+    which,
+    transparent_fun_name("line_ticks", which),
+    teach
+  )
+}
+
+#' @export
+#' @rdname easy_transparent_axes_line_ticks
+easy_transparent_x_axis_line_ticks <- function(teach = FALSE) {
+  easy_transparent_axes_line_ticks("x", teach = teach)
+}
+
+#' @export
+#' @rdname easy_transparent_axes_line_ticks
+easy_transparent_y_axis_line_ticks <- function(teach = FALSE) {
+  easy_transparent_axes_line_ticks("y", teach = teach)
+}

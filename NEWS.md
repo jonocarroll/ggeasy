@@ -8,6 +8,11 @@
 * New `easy_remove_axes_line_ticks()` removes the axis line and ticks together,
   with `easy_remove_x_axis_line_ticks()` and `easy_remove_y_axis_line_ticks()`
   variants (#85, @davidhodge931)
+* New `easy_transparent_axes_ticks()` and `easy_transparent_axes_line_ticks()`
+  make the axis ticks, or the axis line and ticks, transparent instead of  
+  removing them, so the space they take up in the layout is kept. They have
+  `easy_transparent_x_axis_*()` and `easy_transparent_y_axis_*()` variants 
+  (#86, @davidhodge931)
 
 # ggeasy 0.1.6
 
