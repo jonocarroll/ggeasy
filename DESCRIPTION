@@ -18,7 +18,6 @@ Depends: R (>= 4.1.0)
 Imports: 
   ggplot2,
   rlang
-RoxygenNote: 7.3.2
 Suggests: 
     knitr,
     rmarkdown,
@@ -31,3 +30,4 @@ Suggests:
 VignetteBuilder: knitr
 URL: https://github.com/jonocarroll/ggeasy, https://jonocarroll.github.io/ggeasy/
 BugReports: https://github.com/jonocarroll/ggeasy/issues
+Config/roxygen2/version: 8.1.2

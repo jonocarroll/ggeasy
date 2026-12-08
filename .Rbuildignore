@@ -21,3 +21,4 @@ myignore
 ^\.vscode$
 ^CRAN-SUBMISSION$
 ^revdep$
+^pkgdown$
