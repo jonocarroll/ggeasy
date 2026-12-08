@@ -11,6 +11,11 @@
 <url><loc>/reference/easy_change_text.html</loc></url>
 <url><loc>/reference/easy_labs.html</loc></url>
 <url><loc>/reference/easy_remove_axes.html</loc></url>
+<url><loc>/reference/easy_remove_axes_line.html</loc></url>
+<url><loc>/reference/easy_remove_axes_line_ticks.html</loc></url>
+<url><loc>/reference/easy_remove_axes_text.html</loc></url>
+<url><loc>/reference/easy_remove_axes_ticks.html</loc></url>
+<url><loc>/reference/easy_remove_axes_title.html</loc></url>
 <url><loc>/reference/easy_remove_gridlines.html</loc></url>
 <url><loc>/reference/easy_remove_legend.html</loc></url>
 <url><loc>/reference/easy_remove_legend_title.html</loc></url>
