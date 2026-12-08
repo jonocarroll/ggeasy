@@ -22,6 +22,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Jonathan Carroll \email{rpkg@jcarroll.com.au} (\href{https://orcid.org/0000-0002-1404-5264}{ORCID})
   \item Alicia Schep \email{aschep@gmail.com} (\href{https://orcid.org/0000-0002-3915-0618}{ORCID})
   \item Jonathan Sidi \email{yonicd@gmail.com} (\href{https://orcid.org/0000-0002-4222-1819}{ORCID})
 }
@@ -31,6 +32,7 @@ Other contributors:
   \item Bob Rudis \email{bob@rud.is} (\href{https://orcid.org/0000-0001-5670-2640}{ORCID}) [contributor]
   \item Mohamed El Fodil Ihaddaden \email{ihaddaden.fodeil@gmail.com} [contributor]
   \item Thomas Neitmann \email{th.neitmann@gmail.com} [contributor]
+  \item David Hodge \email{davidhodge931@gmail.com} (\href{https://orcid.org/0000-0002-3868-7501}{ORCID}) [contributor]
 }
 
 }

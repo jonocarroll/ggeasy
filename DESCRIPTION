@@ -1,13 +1,14 @@
 Package: ggeasy
 Title: Easy Access to 'ggplot2' Commands
-Version: 0.1.6
+Version: 0.1.6.9000
 Authors@R: c(
  person("Jonathan", "Carroll", email = "rpkg@jcarroll.com.au", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-1404-5264")),
  person("Alicia", "Schep", email = "aschep@gmail.com", role = c("aut"), comment = c(ORCID = "0000-0002-3915-0618")),
  person("Jonathan", "Sidi", email = "yonicd@gmail.com", role = c("aut"),comment = c(ORCID = "0000-0002-4222-1819")),
  person("Bob", "Rudis", email = "bob@rud.is", role = c("ctb"), comment = c(ORCID = "0000-0001-5670-2640")), 
  person("Mohamed El Fodil", "Ihaddaden", email = "ihaddaden.fodeil@gmail.com", role = c("ctb")),
- person("Thomas", "Neitmann", email = "th.neitmann@gmail.com", role = c("ctb"))
+ person("Thomas", "Neitmann", email = "th.neitmann@gmail.com", role = c("ctb")),
+ person("David", "Hodge", email = "davidhodge931@gmail.com", role = c("ctb"), comment = c(ORCID = "0000-0002-3868-7501"))
  )
 Maintainer: Jonathan Carroll <rpkg@jcarroll.com.au>
 Description: Provides a series of aliases to commonly used but difficult 
@@ -18,7 +19,6 @@ Depends: R (>= 4.1.0)
 Imports: 
   ggplot2,
   rlang
-RoxygenNote: 7.3.2
 Suggests: 
     knitr,
     rmarkdown,
@@ -31,3 +31,4 @@ Suggests:
 VignetteBuilder: knitr
 URL: https://github.com/jonocarroll/ggeasy, https://jonocarroll.github.io/ggeasy/
 BugReports: https://github.com/jonocarroll/ggeasy/issues
+Config/roxygen2/version: 8.1.2
