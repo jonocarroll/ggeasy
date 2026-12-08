@@ -3,11 +3,11 @@
 * New `easy_remove_axes_line()`, `easy_remove_axes_ticks()`,
   `easy_remove_axes_text()` and `easy_remove_axes_title()` remove a single
   axis component from both axes, or from one axis via the `which` argument.
-  Each has `easy_remove_x_axis_*()` and `easy_remove_y_axis_*()` shortcuts.
-
+  Each has `easy_remove_x_axis_*()` and `easy_remove_y_axis_*()` shortcuts
+  (#85, @davidhodge931)
 * New `easy_remove_axes_line_ticks()` removes the axis line and ticks together,
   with `easy_remove_x_axis_line_ticks()` and `easy_remove_y_axis_line_ticks()`
-  variants.
+  variants (#85, @davidhodge931)
 
 # ggeasy 0.1.6
 

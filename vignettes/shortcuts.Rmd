@@ -51,6 +51,37 @@ p4 <- p +
 (p1 + p2) / (p3 + p4)
 ```
 
+## Remove Ticks, Lines, Text
+
+Removing the axis lines, ticks, labels (or combinations of these) is made easier 
+with `easy_remove_*` functions.
+
+```{r, fig.width = 8, fig.height = 8}
+p1 <- p + theme_classic() + easy_remove_x_axis_line() + 
+    labs(title = "remove x line")
+
+p2 <- p + theme_classic() + easy_remove_x_axis_ticks() + 
+    labs(title = "remove x ticks")
+
+p3 <- p + theme_classic() + easy_remove_x_axis_line_ticks() + 
+    labs(title = "remove x line and ticks")
+
+p4 <- p + theme_classic() + easy_remove_x_axis_text() + 
+    labs(title = "remove x text")
+
+(p1 + p2) / (p3 + p4)
+```
+
+These can also be individually specified for one or both axes via `which` 
+`what` arguments
+
+```{r, fig.width = 8, fig.height = 8}
+p + theme_classic() + easy_remove_axes(which = "y", what = c("line", "ticks"))
+```
+
+<!-- As an alternative to removal, the ticks and line can be set to invisible,  -->
+<!-- preserving the spacing allocated to them -- example -->
+
 ## Remove Legends
 
 Removing legends is made easier by the `easy_remove_legend` function.  When called without arguments, all legends are removed (equivalent to `theme(legend.position = "none")`). Alternatively, the names of aesthetics for which legends should be removed can be passed.
