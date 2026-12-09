@@ -68,12 +68,12 @@ test_that("explicit axis", {
   expect_eqNe(hard_res_x_title, easy_res_x_title)
   expect_eqNe(hard_res_x_title, easy_res_x_title_call)
   
-  hard_res_x_line <- p +
+  hard_res_x_line <- p_classic +
     ggplot2::theme(
       axis.line.x = ggplot2::element_blank(),
     )
-  easy_res_x_line <- p + easy_remove_axes("x", "line")
-  easy_res_x_line_call <- p + easy_remove_x_axis("line")
+  easy_res_x_line <- p_classic + easy_remove_axes("x", "line")
+  easy_res_x_line_call <- p_classic + easy_remove_x_axis("line")
   expect_eqNe(hard_res_x_line, easy_res_x_line)
   expect_eqNe(hard_res_x_line, easy_res_x_line_call)
   
@@ -106,10 +106,8 @@ test_that("multiple components", {
   easy_res_both_noarg_tickstitle <- p_classic +
     easy_remove_axes(what = c("ticks", "title"))
   easy_res_both_tickstitle <- p_classic + easy_remove_axes("both", c("ticks", "title"))
-  easy_res_both_tickstitle_call <- p_classic +
-    easy_remove_axes("both", c("ticks", "title"))
+  expect_eqNe(hard_res_both_tickstitle, easy_res_both_noarg_tickstitle)
   expect_eqNe(hard_res_both_tickstitle, easy_res_both_tickstitle)
-  expect_eqNe(hard_res_x_tickstitle, easy_res_x_tickstitle_call)
 })
 
 test_that("teach argument produces working code", {
@@ -143,24 +141,24 @@ p <- ggplot2::ggplot(mtcars, ggplot2::aes(mpg, hp)) + geom_point()
 p_classic <- p + ggplot2::theme_classic()
 
 test_that("easy_remove_axes_line", {
-  hard_res_both <- p +
+  hard_res_both <- p_classic +
     ggplot2::theme(axis.line = ggplot2::element_blank())
-  easy_res_both <- p + easy_remove_axes_line()
-  easy_res_both_arg <- p + easy_remove_axes_line("both")
+  easy_res_both <- p_classic + easy_remove_axes_line()
+  easy_res_both_arg <- p_classic + easy_remove_axes_line("both")
   expect_eqNe(hard_res_both, easy_res_both)
   expect_eqNe(hard_res_both, easy_res_both_arg)
   
-  hard_res_x <- p +
+  hard_res_x <- p_classic +
     ggplot2::theme(axis.line.x = ggplot2::element_blank())
-  easy_res_x <- p + easy_remove_axes_line("x")
-  easy_res_x_call <- p + easy_remove_x_axis_line()
+  easy_res_x <- p_classic + easy_remove_axes_line("x")
+  easy_res_x_call <- p_classic + easy_remove_x_axis_line()
   expect_eqNe(hard_res_x, easy_res_x)
   expect_eqNe(hard_res_x, easy_res_x_call)
   
-  hard_res_y <- p +
+  hard_res_y <- p_classic +
     ggplot2::theme(axis.line.y = ggplot2::element_blank())
-  easy_res_y <- p + easy_remove_axes_line("y")
-  easy_res_y_call <- p + easy_remove_y_axis_line()
+  easy_res_y <- p_classic + easy_remove_axes_line("y")
+  easy_res_y_call <- p_classic + easy_remove_y_axis_line()
   expect_eqNe(hard_res_y, easy_res_y)
   expect_eqNe(hard_res_y, easy_res_y_call)
 })
@@ -277,7 +275,7 @@ test_that("invalid which argument errors", {
 test_that("teach argument produces working code", {
   easy_res_test_teach <- easy_remove_axes_line()
   teach_message <- capture_messages({
-    p + easy_remove_axes_line(teach = TRUE)
+    p_classic + easy_remove_axes_line(teach = TRUE)
   })[2]
   teach_res <- rlang::eval_bare(rlang::parse_expr(teach_message))
   expect_eqNe(easy_res_test_teach, teach_res)
