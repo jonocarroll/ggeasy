@@ -79,8 +79,18 @@ These can also be individually specified for one or both axes via `which`
 p + theme_classic() + easy_remove_axes(which = "y", what = c("line", "ticks"))
 ```
 
-<!-- As an alternative to removal, the ticks and line can be set to invisible,  -->
-<!-- preserving the spacing allocated to them -- example -->
+As an alternative to removal, the ticks and line can be set to transparent, 
+preserving the spacing allocated to the axis ticks. 
+
+```{r}
+p1 <- p + theme_classic() + easy_transparent_x_axis_ticks() + 
+    labs(title = "transparent x ticks")
+
+p2 <- p + theme_classic() + easy_remove_x_axis_ticks() + 
+    labs(title = "remove x ticks")
+
+p1 + p2
+```
 
 ## Remove Legends
 
