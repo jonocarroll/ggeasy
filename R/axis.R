@@ -434,7 +434,7 @@ transparent_fun_name <- function(base, which) {
 #'
 #' @examples
 #' library(ggplot2)
-#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 #' p + easy_transparent_axes_ticks()
 #' p + easy_transparent_x_axis_ticks()
 #' p + easy_transparent_axes_ticks("y")
