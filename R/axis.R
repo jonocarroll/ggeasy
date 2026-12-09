@@ -42,22 +42,22 @@
 #' ggplot(mtcars, aes(wt, mpg)) +
 #'   geom_point() + easy_remove_y_axis(what = "ticks")
 easy_remove_axes <- function(
-  which = c("both", "x", "y"),
-  what = c("ticks", "title", "text", "line"),
-  teach = FALSE
+    which = c("both", "x", "y"),
+    what = c("ticks", "title", "text", "line"),
+    teach = FALSE
 ) {
   which <- match.arg(which)
   what <- match.arg(what, several.ok = TRUE)
-
+  
   fun_name <- paste0(
     "easy_remove_",
     ifelse(which == "both", "_axes", paste0(which, "_axis"))
   )
   axis_suffix <- if (which == "both") "" else paste0(".", which)
-
+  
   blanks <- lapply(what, function(x) ggplot2::element_blank())
   names(blanks) <- paste0("axis.", what, axis_suffix)
-
+  
   if (teach) {
     blank_strings <- lapply(what, function(x) " = element_blank()")
     args <- paste0(names(blanks), blank_strings, collapse = ", ")
@@ -70,15 +70,15 @@ easy_remove_axes <- function(
       initial = ""
     ))
   }
-
+  
   do.call(ggplot2::theme, blanks)
 }
 
 #' @export
 #' @rdname easy_remove_axes
 easy_remove_y_axis <- function(
-  what = c("ticks", "title", "text", "line"),
-  teach = FALSE
+    what = c("ticks", "title", "text", "line"),
+    teach = FALSE
 ) {
   easy_remove_axes("y", what = what, teach = teach)
 }
@@ -86,8 +86,8 @@ easy_remove_y_axis <- function(
 #' @export
 #' @rdname easy_remove_axes
 easy_remove_x_axis <- function(
-  what = c("ticks", "title", "text", "line"),
-  teach = FALSE
+    what = c("ticks", "title", "text", "line"),
+    teach = FALSE
 ) {
   easy_remove_axes("x", what = what, teach = teach)
 }
@@ -156,7 +156,7 @@ remove_fun_name <- function(base, which) {
 #'
 #' @examples
 #' library(ggplot2)
-#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 #' p + easy_remove_axes_line()
 #' p + easy_remove_x_axis_line()
 #' p + easy_remove_axes_line("y")
@@ -334,7 +334,7 @@ easy_remove_y_axis_title <- function(teach = FALSE) {
 #'
 #' @examples
 #' library(ggplot2)
-#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 #' p + easy_remove_axes_line_ticks()
 #' p + easy_remove_x_axis_line_ticks()
 #' p + easy_remove_axes_line_ticks("y")
@@ -486,7 +486,7 @@ easy_transparent_y_axis_ticks <- function(teach = FALSE) {
 #'
 #' @examples
 #' library(ggplot2)
-#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 #' p + easy_transparent_axes_line_ticks()
 #' p + easy_transparent_x_axis_line_ticks()
 #' p + easy_transparent_axes_line_ticks("y")
