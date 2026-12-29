@@ -4,7 +4,7 @@ pkgdown_sha: ~
 articles:
   shortcuts: shortcuts.html
   tests_and_coverage: tests_and_coverage.html
-last_built: 2026-12-08T19:44Z
+last_built: 2026-12-09T19:53Z
 urls:
   reference: https://jonocarroll.github.io/ggeasy/reference
   article: https://jonocarroll.github.io/ggeasy/articles

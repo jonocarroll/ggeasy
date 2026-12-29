@@ -30,7 +30,7 @@ axis line, respectively.
 }
 \examples{
 library(ggplot2)
-p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 p + easy_remove_axes_line()
 p + easy_remove_x_axis_line()
 p + easy_remove_axes_line("y")

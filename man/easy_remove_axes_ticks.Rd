@@ -30,7 +30,7 @@ y axis ticks, respectively.
 }
 \examples{
 library(ggplot2)
-p <- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_classic()
 p + easy_remove_axes_ticks()
 p + easy_remove_x_axis_ticks()
 p + easy_remove_axes_ticks("y")
