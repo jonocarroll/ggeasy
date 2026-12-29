@@ -85,6 +85,28 @@ p + theme_classic() + easy_remove_axes(which = "y", what = c("line", "ticks"))
 
 ![](shortcuts_files/figure-html/unnamed-chunk-6-1.png)
 
+As an alternative to removal, the ticks and line can be set to
+transparent, preserving the spacing allocated to the axis ticks.
+
+``` r
+
+p1 <- p + theme_classic() + easy_remove_x_axis_ticks() + 
+    labs(title = "remove x ticks")
+
+p2 <- p + theme_classic() + easy_transparent_x_axis_ticks() + 
+    labs(title = "transparent x ticks")
+
+p3 <- p + theme_classic() + easy_remove_x_axis_line_ticks() + 
+    labs(title = "remove x ticks and line")
+
+p4 <- p + theme_classic() + easy_transparent_x_axis_line_ticks() + 
+    labs(title = "transparent x ticks and line")
+
+(p1 + p2) / (p3 + p4)
+```
+
+![](shortcuts_files/figure-html/unnamed-chunk-7-1.png)
+
 ## Remove Legends
 
 Removing legends is made easier by the `easy_remove_legend` function.
@@ -112,7 +134,7 @@ p4 <- p +
 (p1 + p2) / (p3 + p4)
 ```
 
-![](shortcuts_files/figure-html/unnamed-chunk-7-1.png)
+![](shortcuts_files/figure-html/unnamed-chunk-8-1.png)
 
 ## Remove Grid Lines
 
@@ -141,7 +163,7 @@ p4 <- p + easy_remove_x_gridlines() +
 (p1 + p2) / (p3 + p4)
 ```
 
-![](shortcuts_files/figure-html/unnamed-chunk-8-1.png)
+![](shortcuts_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Plot Labels
 
@@ -173,4 +195,4 @@ ggplot(iris_labs, aes(x = Sepal.Length, y = Sepal.Width)) +
   geom_line(aes(colour = Species))
 ```
 
-![](shortcuts_files/figure-html/unnamed-chunk-10-1.png)
+![](shortcuts_files/figure-html/unnamed-chunk-11-1.png)

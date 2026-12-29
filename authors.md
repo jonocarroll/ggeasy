@@ -24,13 +24,13 @@ Source:
 [`DESCRIPTION`](https://github.com/jonocarroll/ggeasy/blob/master/DESCRIPTION)
 
 Carroll J, Schep A, Sidi J (2026). *ggeasy: Easy Access to 'ggplot2'
-Commands*. R package version 0.1.6.9000,
+Commands*. R package version 0.1.6.9001,
 <https://github.com/jonocarroll/ggeasy>.
 
     @Manual{,
       title = {ggeasy: Easy Access to 'ggplot2' Commands},
       author = {Jonathan Carroll and Alicia Schep and Jonathan Sidi},
       year = {2026},
-      note = {R package version 0.1.6.9000},
+      note = {R package version 0.1.6.9001},
       url = {https://github.com/jonocarroll/ggeasy},
     }
