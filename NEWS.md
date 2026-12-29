@@ -12,7 +12,7 @@
   make the axis ticks, or the axis line and ticks, transparent instead of  
   removing them, so the space they take up in the layout is kept. They have
   `easy_transparent_x_axis_*()` and `easy_transparent_y_axis_*()` variants 
-  (#86, @davidhodge931)
+  (#89, @davidhodge931)
 
 # ggeasy 0.1.6
 
